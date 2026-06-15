@@ -2,6 +2,28 @@
 #include <LoRa.h>
 #include <AESLib.h>
 
+/*
+ * ====================================================================
+ * HARDWARE WIRING DIAGRAM: ARDUINO NANO / UNO TO AI-THINKER LORA 
+ * ====================================================================
+ * 
+ * VOLTAGE WARNING: LoRa data pins are NOT 5V tolerant! 
+ * Use 10k resistor voltage dividers on MOSI, SCK, CS, and RST lines.
+ * 
+ *   Ai-Thinker LoRa Pin   -->   Arduino Nano / Uno Pin
+ *   -------------------         ----------------------
+ *   3.3V                        3.3V Pin (Do NOT use 5V!)
+ *   GND                         GND Pin
+ *   MISO                        D12 (Hardware SPI MISO) -> Connect Directly
+ *   MOSI                        D11 (Hardware SPI MOSI) -> Use 10k Resistor
+ *   SCK                         D13 (Hardware SPI SCK)  -> Use 10k Resistor
+ *   NSS / CS                    D10 (Digital Output)    -> Use 10k Resistor
+ *   RST / Reset                 D9  (Digital Output)    -> Use 10k Resistor
+ *   DIO0 / Interrupt            D2  (External Interrupt)-> Use 10k Resistor
+ * 
+ * ====================================================================
+ */
+
 // LoRa Pin Configuration for Arduino Nano
 const int csPin = 10;          
 const int resetPin = 9;        
